@@ -43,7 +43,7 @@ async function refreshPolicy() {
       signal: AbortSignal.timeout(8000)
     });
     if (!response.ok) return;
-    const {enabled,provider,model,revision,policy,profile,daily,global} = await response.json();
+    const {enabled,privateTest,provider,model,revision,policy,profile,daily,global} = await response.json();
     if (id !== requestNumber) return;
     const vikey = provider === 'vikey';
     if (typeof enabled !== 'boolean' || (!vikey && provider !== 'deepseek') ||
@@ -54,7 +54,10 @@ async function refreshPolicy() {
         profile?.name !== (vikey ? 'Vikey → DeepSeek' : 'DeepSeek langsung')) return;
     const fields = [profile.processing,profile.retention,profile.training,profile.deletion];
     if (!fields.every(v=>typeof v==='string' && v.trim().length>0)) return;
-    const status = enabled ? 'AI Cloud aktif.' : 'AI Cloud nonaktif. Rute yang disiapkan belum menerima permintaan AI.';
+    if (privateTest !== undefined && (typeof privateTest !== 'boolean' || (privateTest && enabled))) return;
+    const status = enabled ? 'AI Cloud aktif.' : privateTest ?
+      'AI Cloud belum dibuka untuk umum. Uji pribadi terbatas pada satu akun dengan data buatan.' :
+      'AI Cloud nonaktif. Rute yang disiapkan belum menerima permintaan AI.';
     displayPolicy(status+' Cloudflare Worker → '+profile.name+' · '+model+'. Batas gabungan chat dan scan per hari UTC adalah '+daily+
       ' permintaan per akun dan '+global+' percobaan untuk seluruh layanan.', fields.join(' ')+' Revisi '+revision+'.');
   } catch { /* Keep the unavailable message on timeout, invalid JSON or network failure. */ }
