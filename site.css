@@ -39,8 +39,8 @@ code { overflow-wrap: anywhere; }
 .masthead nav a { color: var(--ink); font-weight: 640; }
 .masthead nav a:not([aria-current]) { text-decoration: none; }
 .masthead nav a:hover { text-decoration: underline; }
-.wordmark { color: var(--ink); font-family: var(--display); font-size: 1.55rem; letter-spacing: -.055em; white-space: nowrap; gap: .17em; text-decoration: none; }
-.wordmark span { color: var(--accent); }
+.wordmark { color: var(--ink); font-family: var(--display); font-size: 1.55rem; letter-spacing: -.055em; white-space: nowrap; gap: .36em; text-decoration: none; }
+.wordmark img { flex: none; display: block; }
 .hero { background: var(--field); }
 .hero-home { background: var(--green); color: var(--white); --outline: var(--white); }
 .hero-delete { background: var(--green); color: var(--white); --outline: var(--white); }

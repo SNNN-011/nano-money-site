@@ -3,10 +3,6 @@ const details = {
   privacyEmail: "admin@yasin-anr.my.id",
   effectiveDate: "14 Desember 2026",
   firestoreLocation: "asia-southeast2",
-  aiProviders: "AI Cloud nonaktif pada versi ini",
-  aiProcessingLocation: "Teks AI Lokal diolah di perangkat. Chat dan foto tidak dikirim ke gateway AI pada versi ini",
-  gatewayLogRetention: "Tidak ada permintaan AI dari versi ini ke Cloudflare Worker, sehingga tidak ada log permintaan AI baru dari versi ini",
-  aiProviderRetention: "Tidak ada pengiriman prompt, jawaban, atau foto dari versi ini kepada penyedia AI Cloud",
   diagnostics: "Pengumpulan Firebase Analytics dan Crashlytics dinonaktifkan secara bawaan. Remote Config tidak dapat mengaktifkan keduanya",
   supportRetention: "90 hari setelah permintaan selesai. Bila ada sengketa atau kewajiban hukum, bagian yang diperlukan disimpan sampai alasan itu berakhir",
 };
@@ -29,3 +25,43 @@ for (const link of document.querySelectorAll("[data-email-subject]")) {
 
 for (const notice of document.querySelectorAll("[data-missing-email]")) notice.hidden = validEmail;
 for (const notice of document.querySelectorAll("[data-draft]")) notice.hidden = ready;
+
+// One read-only request. Never send account cookies, a referrer or form data.
+function displayPolicy(summary, detail) {
+  for (const el of document.querySelectorAll('[data-ai-status]')) el.textContent = summary;
+  for (const el of document.querySelectorAll('[data-ai-profile]')) el.textContent = detail;
+}
+
+let requestNumber = 0;
+async function refreshPolicy() {
+  const id = ++requestNumber;
+  const unavailable = 'Status AI Cloud belum dapat dipastikan. Periksa kembali sebelum menyetujui pengiriman.';
+  displayPolicy(unavailable, 'Rincian penyedia belum tersedia.');
+  try {
+    const response = await fetch('https://nano-money.yasinhacker135.workers.dev/v1/public/ai-policy', {
+      credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error',
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) return;
+    const {enabled,provider,model,revision,policy,profile,daily,global} = await response.json();
+    if (id !== requestNumber) return;
+    const vikey = provider === 'vikey';
+    if (typeof enabled !== 'boolean' || (!vikey && provider !== 'deepseek') ||
+        typeof model !== 'string' || !(vikey ? /^deepseek\/deepseek-[a-z0-9.-]{1,64}$/ : /^deepseek-[a-z0-9.-]{1,64}$/).test(model) ||
+        typeof revision !== 'string' || !/^[a-zA-Z0-9_-]{1,32}$/.test(revision) ||
+        policy !== ['prod-v2',provider,model,revision].join(':') ||
+        ![daily,global].every(n=>Number.isSafeInteger(n) && n>0) ||
+        profile?.name !== (vikey ? 'Vikey → DeepSeek' : 'DeepSeek langsung')) return;
+    const fields = [profile.processing,profile.retention,profile.training,profile.deletion];
+    if (!fields.every(v=>typeof v==='string' && v.trim().length>0)) return;
+    const status = enabled ? 'AI Cloud aktif.' : 'AI Cloud nonaktif. Rute yang disiapkan belum menerima permintaan AI.';
+    displayPolicy(status+' Cloudflare Worker → '+profile.name+' · '+model+'. Batas gabungan chat dan scan per hari UTC adalah '+daily+
+      ' permintaan per akun dan '+global+' percobaan untuk seluruh layanan.', fields.join(' ')+' Revisi '+revision+'.');
+  } catch { /* Keep the unavailable message on timeout, invalid JSON or network failure. */ }
+}
+
+if (document.querySelectorAll('[data-ai-status]').length) {
+  refreshPolicy();
+  window.addEventListener('pageshow', e => { if (e.persisted) refreshPolicy(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPolicy(); });
+}
