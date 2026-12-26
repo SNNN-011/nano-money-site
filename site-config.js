@@ -49,7 +49,7 @@ async function refreshPolicy() {
     if (typeof enabled !== 'boolean' || (!vikey && provider !== 'deepseek') ||
         typeof model !== 'string' || !(vikey ? /^deepseek\/deepseek-[a-z0-9.-]{1,64}$/ : /^deepseek-[a-z0-9.-]{1,64}$/).test(model) ||
         typeof revision !== 'string' || !/^[a-zA-Z0-9_-]{1,32}$/.test(revision) ||
-        policy !== ['prod-v2',provider,model,revision].join(':') ||
+        !['prod-v2','prod-v3'].some(version => policy === [version,provider,model,revision].join(':')) ||
         ![daily,global].every(n=>Number.isSafeInteger(n) && n>0) ||
         profile?.name !== (vikey ? 'Vikey → DeepSeek' : 'DeepSeek langsung')) return;
     const fields = [profile.processing,profile.retention,profile.training,profile.deletion];
