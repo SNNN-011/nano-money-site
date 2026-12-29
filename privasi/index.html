@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://catbit.yasin-anr.my.id/privasi/">
   <title>Kebijakan Privasi | Catbit</title>
   <link rel="stylesheet" href="../site.css">
-  <script src="../site-config.js?v=privasi-2" defer></script>
+  <script src="../site-config.js?v=umum-3" defer></script>
   <link rel="icon" type="image/svg+xml" href="../catbit.svg">
   <style>
     .article details {margin:1.1rem 0; border:1px solid #d6cdbc; border-radius:.55rem; background:var(--white)}
@@ -84,8 +84,8 @@
           <p>Catbit memakai data Google hanya untuk login, sinkronisasi dan cadangan yang kamu pilih. Kami tidak menjual data Google atau memakainya untuk iklan maupun pelatihan AI. Penggunaan dan pemindahannya mengikuti <a href="https://developers.google.com/terms/api-services-user-data-policy">kebijakan Google</a>, termasuk ketentuan penggunaan terbatas (<i>Limited Use</i>).</p>
           <details>
             <summary>Detail layanan Google dan izin akses</summary>
-            <p>Firebase Authentication menangani login. Google Cloud Firestore menyimpan data sinkronisasi di Jakarta (<span data-detail="firestoreLocation">asia-southeast2</span>). Lokasi ini hanya berlaku untuk data sinkronisasi. Izin <code>drive.appdata</code> terbatas pada folder data aplikasi di Google Drive.</p>
-            <p lang="en"><strong>Google API user data.</strong> Firebase Authentication processes your account ID, email and basic profile for sign-in. Optional Firestore sync stores records under your account. With permission, Catbit creates, reads, restores and deletes backups in its private Drive folder. Drive protects backups without additional end-to-end encryption by Catbit. Delete backups before revoking access. Revocation does not delete existing files. Catbit does not sell Google user data or use it for advertising or AI training.</p>
+            <p>Login memakai akun Google. Lokasi penyimpanan di <span data-detail="firestoreLocation">Jakarta</span> hanya berlaku untuk data sinkronisasi. Izin Drive terbatas pada ruang khusus Catbit.</p>
+            <p lang="en"><strong>Google API user data.</strong> Google Sign-In processes your account ID, email and basic profile for sign-in. Optional cloud sync stores records under your account. With permission, Catbit creates, reads, restores and deletes backups in its private Drive folder. Drive protects backups without additional end-to-end encryption by Catbit. Delete backups before revoking access. Revocation does not delete existing files. Catbit does not sell Google user data or use it for advertising or AI training.</p>
           </details>
         </section>
 
@@ -101,14 +101,9 @@
           <p><strong>AI Cloud bersifat opsional.</strong> Setelah kamu memberi izin dan memakai chat AI Cloud, Catbit mengirim pesan, konteks percakapan yang diperlukan dan kategori terkait ke layanan AI pihak ketiga untuk membuat usulan transaksi. Periksa hasilnya sebelum menyimpan. Catatan yang kamu simpan mengikuti pilihan sinkronisasi dan cadanganmu.</p>
           <p><strong>Pemindaian struk selalu memakai AI Cloud</strong>, termasuk saat chat memakai AI Lokal. Catbit mengirim foto pilihanmu beserta instruksi pembacaan. Tutupi data orang lain dan informasi yang tidak perlu sebelum mengirim.</p>
           <p>Permintaan dapat melalui perantara dan diproses di luar Indonesia. Aturan penyimpanan dan penggunaan data tiap penyedia bisa berbeda. Aplikasi menampilkan penyedia dan model sebelum kamu memberi izin.</p>
-          <p class="notice" data-cloud-state role="status">Periksa ketersediaan AI Cloud di aplikasi sebelum mengirim data.</p>
-          <details>
-            <summary>Detail penyedia layanan AI</summary>
-            <p data-ai-status>Nama penyedia belum tersedia. Periksa dialog izin di aplikasi.</p>
-            <p data-ai-profile>Periksa koneksi atau aktifkan JavaScript untuk melihat detail terbaru.</p>
-            <p>Cloudflare Worker memeriksa sesi dan kuota lalu meneruskan permintaan. Bukti login Google tidak diteruskan ke penyedia AI. Cloudflare Durable Objects menyimpan bukti izin secara terpisah dari isi permintaan.</p>
-            <p>AI Lokal memakai IndoBERT Lite INT8 v2 yang sudah ada di aplikasi. Saat memeriksa atau mengunduh pembaruan opsional, GitHub bisa menerima alamat IP dan informasi koneksi. Isi transaksi tidak ikut dikirim saat pembaruan.</p>
-          </details>
+          <p class="notice" data-ai-status role="status">Periksa ketersediaan AI Cloud di aplikasi sebelum mengirim data.</p>
+          <p data-ai-profile>Catbit memeriksa akun dan sisa kuota sebelum meneruskan permintaan. Penyedia AI tidak menerima bukti login Google. Catbit menyimpan bukti izin secara terpisah dari isi permintaan.</p>
+          <p>Saat kamu memeriksa atau mengunduh pembaruan AI Lokal, penyedia unduhan dapat menerima alamat IP dan informasi koneksi. Isi transaksi tidak ikut dikirim.</p>
           <h3>Memberi dan mencabut izin</h3>
           <p>Catbit meminta izin baru jika jalur pengiriman, model, atau pemberitahuan berubah. Kamu bisa menolak dan tetap mencatat manual atau memakai AI Lokal.</p>
           <p>Untuk berhenti, pilih <strong>Cabut izin AI Cloud</strong> di Chat. Jika sedang offline, perangkat langsung menghentikan pengiriman baru. Buka lagi Chat dengan akun yang sama saat online sampai server mengonfirmasi pencabutan. Data yang sudah dikirim tidak bisa ditarik kembali. Jika HP hilang atau pencabutan tertunda, <a href="#kontak">hubungi kami</a>.</p>
@@ -120,18 +115,13 @@
             <li><strong>Catatan dan cadangan.</strong> Kamu mengatur sendiri berkas di perangkat. Setelah pencadangan rutin ke Drive berhasil, Catbit berupaya menyisakan lima cadangan rutin terbaru. Salinan pengaman sebelum pemulihan disimpan terpisah. Kamu bisa menghapusnya di menu Cadangan.</li>
             <li><strong>Akun.</strong> Kami menyimpan akun Catbit agar kamu bisa login. Menghapus akun Catbit tidak menghapus akun Google. Google menyimpan catatan alamat IP login selama beberapa minggu. Penghapusan data login lainnya dari sistem aktif dan cadangan dapat memerlukan hingga 180 hari.</li>
             <li><strong>Sinkronisasi.</strong> Data tersimpan sampai dihapus atau tidak lagi diperlukan. Mematikan sinkronisasi tidak menghapus salinan yang sudah ada. Gunakan <strong>Hapus Data Cloud</strong> atau <a href="../hapus-akun/">ajukan penghapusan akun</a>. Cadangan terjadwal untuk basis data sinkronisasi dan pemulihan ke waktu tertentu saat ini nonaktif. Buat cadangan terpisah untuk pemulihan.</li>
-            <li><strong>AI Cloud.</strong> Server perantara Catbit tidak mencatat isi chat, foto, jawaban AI atau pesan kesalahan penyedia ke log aplikasi. Jika terjadi gangguan, kamu menerima pesan umum. Kami menghitung penggunaan per akun dan percobaan layanan setiap hari untuk membatasi pemakaian. Hari berganti menurut waktu UTC.</li>
-            <li><strong>Bukti izin AI.</strong> Izin berlaku maksimal 12 bulan. Server mengaitkan versi kebijakan, waktu izin dan kedaluwarsa dengan akun terverifikasi, tanpa isi chat, foto, transaksi, email atau token login. Kode konfirmasi berlaku lima menit. Saat server menerima pencabutan, mengganti izin atau memproses kedaluwarsa, bukti lama dihapus dari penyimpanan aktif tanpa riwayat izin per akun. Ini tidak menghapus data yang sudah dikirim ke pihak lain.</li>
-            <li><strong>Pengaturan aplikasi.</strong> Sebelum login, layanan pengaturan dapat memakai ID instalasi yang terpisah dari akun. ID tersimpan sampai pengelola meminta penghapusan. Pembersihan sistem dan cadangan bisa memerlukan hingga 180 hari. Secara bawaan, Catbit tidak mengumpulkan statistik penggunaan atau laporan kerusakan aplikasi.</li>
+            <li><strong>AI Cloud.</strong> Server perantara Catbit tidak mencatat isi chat, foto, jawaban AI atau pesan kesalahan penyedia ke log aplikasi. Jika terjadi gangguan, kamu menerima pesan umum. Kami menghitung penggunaan per akun dan percobaan layanan setiap hari untuk membatasi pemakaian. Kuota harian diperbarui pukul 07.00 WIB.</li>
+            <li><strong>Bukti izin AI.</strong> Izin berlaku maksimal 12 bulan. Server mengaitkan versi kebijakan, waktu izin dan kedaluwarsa dengan akun terverifikasi, tanpa isi chat, foto, transaksi, email atau bukti login. Kode konfirmasi berlaku lima menit. Saat server menerima pencabutan, mengganti izin atau memproses kedaluwarsa, bukti lama dihapus dari penyimpanan aktif tanpa riwayat izin per akun. Ini tidak menghapus data yang sudah dikirim ke pihak lain.</li>
+            <li><strong>Pengaturan aplikasi.</strong> Sebelum login, layanan pengaturan dapat memakai ID instalasi yang terpisah dari akun. ID tersimpan sampai pengelola meminta penghapusan. Pembersihan sistem dan cadangan bisa memerlukan hingga 180 hari.</li>
             <li><strong>Situs dan email.</strong> Penyedia situs menerima alamat IP untuk menampilkan halaman. Saat memeriksa status AI, situs mengirim informasi koneksi, tanpa cookie, identitas akun, chat atau foto. Kami memakai email untuk menjawab permintaanmu. Kami menyimpan email selama <span data-detail="supportRetention">90 hari setelah permintaan selesai, kecuali ada sengketa atau kewajiban hukum</span>.</li>
           </ul>
           <p>Koneksi ke layanan dienkripsi. Data sinkronisasi dapat dibaca oleh layanan terkait dan admin yang berwenang. Pihak ketiga dapat menyimpan catatan teknis sesuai kebijakannya.</p>
-          <details>
-            <summary>Detail keamanan dan layanan pendukung</summary>
-            <p>Catbit menggunakan SQLCipher untuk basis data perangkat dan HTTPS untuk koneksi. Firebase Remote Config mengambil pengaturan aplikasi, tetapi tidak dapat mematikan perlindungan tangkapan layar yang kamu aktifkan.</p>
-            <p><span data-detail="diagnostics">Analitik dan laporan gangguan nonaktif secara bawaan</span>. Baca <a href="https://firebase.google.com/support/privacy">penjelasan privasi Firebase</a>.</p>
-            <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> menampilkan situs ini. Cloudflare menerima alamat IP dan informasi koneksi saat halaman memeriksa status AI.</p>
-          </details>
+          <p>Pengaturan dari server tidak dapat mematikan perlindungan tangkapan layar yang kamu aktifkan. <span data-detail="diagnostics">Pengumpulan statistik dan laporan gangguan nonaktif secara bawaan</span>.</p>
         </section>
 
         <section id="pilihan">

@@ -2,8 +2,8 @@
 const details = {
   privacyEmail: "admin@yasin-anr.my.id",
   effectiveDate: "14 Desember 2026",
-  firestoreLocation: "asia-southeast2",
-  diagnostics: "Pengumpulan Firebase Analytics dan Crashlytics dinonaktifkan secara bawaan. Remote Config tidak dapat mengaktifkan keduanya",
+  firestoreLocation: "Jakarta",
+  diagnostics: "Pengumpulan statistik penggunaan dan laporan gangguan nonaktif secara bawaan dan tidak dapat diaktifkan dari jarak jauh",
   supportRetention: "90 hari setelah permintaan selesai. Bila ada sengketa atau kewajiban hukum, bagian yang diperlukan disimpan sampai alasan itu berakhir",
 };
 
@@ -27,17 +27,15 @@ for (const notice of document.querySelectorAll("[data-missing-email]")) notice.h
 for (const notice of document.querySelectorAll("[data-draft]")) notice.hidden = ready;
 
 // One read-only request. Never send account cookies, a referrer or form data.
-function displayPolicy(summary, detail, status = summary) {
-  for (const el of document.querySelectorAll('[data-cloud-state]')) el.textContent = status;
-  for (const el of document.querySelectorAll('[data-ai-status]')) el.textContent = summary;
-  for (const el of document.querySelectorAll('[data-ai-profile]')) el.textContent = detail;
+function displayPolicy(status) {
+  for (const el of document.querySelectorAll('[data-ai-status]')) el.textContent = status;
 }
 
 let requestNumber = 0;
 async function refreshPolicy() {
   const id = ++requestNumber;
   const unavailable = 'Status AI Cloud belum dapat dipastikan. Periksa kembali sebelum menyetujui pengiriman.';
-  displayPolicy(unavailable, 'Rincian penyedia belum tersedia.');
+  displayPolicy(unavailable);
   try {
     const response = await fetch('https://nano-money.yasinhacker135.workers.dev/v1/public/ai-policy', {
       credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error',
@@ -57,23 +55,9 @@ async function refreshPolicy() {
     if (policy.startsWith("prod-v4:")) fields.push(profile.consent);
     if (!fields.every(v=>typeof v==='string' && v.trim().length>0)) return;
     if (privateTest !== undefined && (typeof privateTest !== 'boolean' || (privateTest && enabled))) return;
-    const status = enabled ? 'AI Cloud aktif.' : privateTest ?
-      'AI Cloud belum dibuka untuk umum. Uji pribadi terbatas pada satu akun dengan data buatan.' :
-      'AI Cloud nonaktif. Rute yang disiapkan belum menerima permintaan AI.';
-    if (document.querySelectorAll('[data-cloud-state]').length) {
-      const modelName = model.split('/').pop().split('-')
-        .map(word => word === 'deepseek' ? 'DeepSeek' : word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-      displayPolicy(vikey ? 'Catbit meneruskan permintaan melalui Vikey ke penyedia model.' :
-        'Catbit meneruskan permintaan langsung ke DeepSeek.',
-        'Model yang dipilih adalah ' + modelName + '.', status);
-      return;
-    }
-    // The previous live revision contains third-party claims. Keep only the route during rollout.
-    const detail = vikey && revision.startsWith('consent2_')
-      ? 'Catbit mengirim chat dan foto struk yang kamu pilih ke Vikey untuk diteruskan ke penyedia model.'
-      : fields.join(' ');
-    displayPolicy(status+' Cloudflare Worker → '+profile.name+' · '+model+'. Batas gabungan chat dan scan per hari UTC adalah '+daily+
-      ' permintaan per akun dan '+global+' percobaan untuk seluruh layanan.', detail+' Revisi '+revision+'.');
+    // Only display availability. Provider disclosures belong in the app consent dialog.
+    displayPolicy(enabled ? 'AI Cloud tersedia dengan izinmu.' : privateTest ?
+      'AI Cloud belum dibuka untuk umum.' : 'AI Cloud sedang nonaktif.');
   } catch { /* Keep the unavailable message on timeout, invalid JSON or network failure. */ }
 }
 
