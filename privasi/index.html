@@ -3,13 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pelajari bagaimana Catbit memproses catatan transaksi, login Google, Firestore, Drive dan AI.">
+  <meta name="description" content="Pelajari bagaimana Catbit memproses catatan transaksi, akun Google, cadangan dan AI.">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://catbit.yasin-anr.my.id/privasi/">
   <title>Kebijakan Privasi | Catbit</title>
   <link rel="stylesheet" href="../site.css">
-  <script src="../site-config.js" defer></script>
+  <script src="../site-config.js?v=privasi-2" defer></script>
   <link rel="icon" type="image/svg+xml" href="../catbit.svg">
+  <style>
+    .article details {margin:1.1rem 0; border:1px solid #d6cdbc; border-radius:.55rem; background:var(--white)}
+    .article summary {cursor:pointer; font-weight:650; color:var(--green); padding:.9rem 1rem}
+    .article summary::marker {color:var(--accent)}
+    .article summary:focus-visible {outline:3px solid var(--outline); outline-offset:3px}
+    .article details p {margin:0 1rem 1rem}
+    .article h3 {line-height:1.3; margin:1.6rem 0 .6rem}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#isi">Lewati ke isi</a>
@@ -26,10 +34,10 @@
   <main id="isi">
     <section class="hero">
       <div class="frame hero-grid">
-        <div class="hero-note">Diperbarui 28 Desember 2026</div>
+        <div class="hero-note">Diperbarui 29 Desember 2026</div>
         <div class="hero-copy">
           <h1>Kebijakan Privasi Catbit</h1>
-          <p class="lead">Cara Catbit menggunakan data untuk mencatat transaksi, mencadangkan file, dan membantu lewat AI.</p>
+          <p class="lead">Kamu bisa mencatat tanpa akun. Kamu bisa memilih apakah ingin memakai sinkronisasi, cadangan dan AI Cloud.</p>
           <a class="text-link" href="#kontak">Hubungi pengelola <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -41,9 +49,9 @@
           <strong>Di halaman ini</strong>
           <a href="#pengelola">Pengelola</a>
           <a href="#perangkat">Data dan akun</a>
-          <a href="#dasar">Tujuan dan dasar</a>
-          <a href="#ai">Pemrosesan AI</a>
-          <a href="#retensi">Retensi dan keamanan</a>
+          <a href="#dasar">Tujuan penggunaan</a>
+          <a href="#ai">Cara kerja AI</a>
+          <a href="#retensi">Masa simpan data</a>
           <a href="#pilihan">Pilihan dan hak</a>
           <a href="#kontak">Kontak</a>
         </nav>
@@ -53,80 +61,84 @@
         <p class="notice" data-draft hidden>Tanggal berlaku sedang ditinjau.</p>
 
         <section id="pengelola">
-          <h2>Pengelola aplikasi</h2>
-          <p>Catbit dikelola oleh <strong>M. Yasin Aldinar</strong>. Sebagai pengendali data pribadi, pengelola menentukan tujuan dan cara pengolahan data pada aplikasi Android dan halaman bantuan ini. Kebijakan ini mencakup situs informasi, aplikasi Android dan uji terbatas yang dijelaskan di halaman ini.</p>
-          <p>Versi ini ditujukan untuk pengguna berusia 18 tahun ke atas. Jika kamu menduga data anak telah diproses, hubungi kami untuk peninjauan dan penanganan. Jangan kirim foto identitas dalam email awal.</p>
+          <h2>Siapa yang mengelola Catbit?</h2>
+          <p><strong>M. Yasin Aldinar</strong> mengelola Catbit dan bertanggung jawab atas cara aplikasi Android, situs dan layanan uji terbatas ini memproses data pribadi.</p>
+          <p>Catbit ditujukan untuk usia 18 tahun ke atas. Jika kamu menduga ada data anak yang diproses, <a href="#kontak">hubungi kami</a>. Jangan sertakan foto identitas dalam email pertama.</p>
         </section>
 
         <section id="perangkat">
-          <h2>Data di perangkat dan layanan Google</h2>
+          <h2>Di mana catatanmu disimpan?</h2>
+          <p>Kamu bisa mencatat dan mengekspor transaksi tanpa akun. Catbit menyimpan nominal, tanggal, deskripsi, kategori, catatan tambahan, anggaran, transaksi rutin dan pengaturan di perangkatmu. Basis data di perangkat dienkripsi.</p>
+          <p>Jika tersedia, gunakan PIN atau biometrik untuk mengunci aplikasi. Data pemeriksaan PIN tetap di perangkat dan tidak ikut dicadangkan atau disinkronkan. Catbit tidak menerima pola sidik jarimu dari Android.</p>
+          <h3>Cadangan di perangkat</h3>
+          <p>Kamu bisa membuat cadangan tanpa internet dan memilih sendiri lokasi berkas. Catbit tidak meminta akses ke seluruh penyimpanan. Cadangan ini bisa dipulihkan di HP Android lain. Catbit juga bisa membaca cadangan ZIP lama.</p>
+          <p><strong>Kata sandi cadangan bersifat opsional.</strong> Jika dipakai, berkas dienkripsi. Catbit tidak menyimpan kata sandi dan tidak bisa memulihkannya. Siapa pun yang bisa membuka berkas tanpa kata sandi, termasuk ekspor CSV atau PDF, dapat membaca isinya.</p>
+          <p>Cadangan perangkat dan Drive mencakup transaksi termasuk Sampah, kategori, aturan pribadi, anggaran dan transaksi rutin. Keduanya tidak menyertakan PIN, kunci perangkat, kredensial, sesi akun atau bukti izin AI.</p>
+          <h3>Jika kamu memakai akun Google</h3>
           <dl class="ledger">
-            <div>
-              <dt>Perangkat</dt>
-              <dd>Catatan transaksi seperti nominal, tanggal, deskripsi, kategori, dan catatan tambahan, serta anggaran, transaksi berulang, dan preferensi disimpan di perangkat untuk menjalankan fitur pencatatan. Database lokal dienkripsi dengan SQLCipher. Hash dan salt PIN beserta status kunci disimpan di perangkat, di luar sinkronisasi, cadangan Drive, dan cadangan di perangkat. Kunci aplikasi dengan PIN atau biometrik bila tersedia. Aplikasi tidak menerima pola sidik jari dari Android. File ekspor CSV atau PDF dapat dibaca oleh siapa pun yang memiliki akses ke lokasi yang kamu pilih.</dd>
-            </div>
-            <div>
-              <dt>Cadangan di perangkat</dt>
-              <dd>Kamu dapat membuat cadangan buku secara manual tanpa login Google dan tanpa internet. Catbit membuka pemilih berkas Android agar kamu memilih lokasi penyimpanan. Aplikasi tidak meminta izin akses seluruh penyimpanan. Cadangan mencakup transaksi termasuk Sampah, kategori dan aturan personalisasi, anggaran serta transaksi rutin. PIN, token, kredensial, kunci API, identitas sesi cloud dan bukti izin AI tidak ikut. Password bersifat opsional. Jika diaktifkan, isi cadangan dienkripsi dan password tidak disimpan di aplikasi, log, atau server. Password yang terlupa tidak dapat dipulihkan. Jika password dimatikan, siapa pun yang memiliki berkas itu berpotensi membaca data keuangan di dalamnya. Cadangan dapat dipulihkan di HP Android lain. Berkas ZIP cadangan lama tetap dapat dipulihkan.</dd>
-            </div>
-            <div>
-              <dt>Login Google</dt>
-              <dd>Firebase Authentication memproses data autentikasi di Amerika Serikat. Layanan ini menggunakan pengenal akun, token login, alamat email, dan profil dasar yang tersedia dari Google untuk membuat, mengenali, dan mengamankan sesi akun Catbit. Pencatatan manual dan ekspor tersedia tanpa login.</dd>
-            </div>
-            <div>
-              <dt>Firestore</dt>
-              <dd>Jika kamu mengaktifkan sinkronisasi, Catbit menyimpan transaksi, transaksi berulang, kategori, anggaran per kategori, batas anggaran bulanan dan penanda penghapusan transaksi di Google Cloud Firestore di bawah ID akun. Sinkronisasi awalnya mati. Admin proyek yang berwenang dapat mengakses data untuk kebutuhan pengoperasian dan penanganan permintaan atau gangguan. Lokasi database di Jakarta, Indonesia (<strong data-detail="firestoreLocation">asia-southeast2</strong>).</dd>
-            </div>
-            <div>
-              <dt>Google Drive</dt>
-              <dd>Saat kamu menghubungkan Google Drive, Catbit meminta izin <code>drive.appdata</code> untuk menyimpan buku di ruang data aplikasi pada akun yang dipilih. Cadangan mencakup transaksi termasuk Sampah, kategori dan aturan personalisasi, anggaran serta transaksi rutin. Kunci perangkat, PIN, token dan izin tidak ikut. Google Drive melindungi cadangan. Catbit tidak menambahkan enkripsi ujung ke ujung. Pemulihan memerlukan akun yang sama dan mengganti isi buku setelah salinan pengaman diunggah dan diperiksa.</dd>
-            </div>
+            <div><dt>Login</dt><dd>Untuk mengenali dan melindungi akunmu, layanan login memproses ID akun, bukti login, alamat email dan profil dasar Google di Amerika Serikat.</dd></div>
+            <div><dt>Sinkronisasi</dt><dd>Awalnya nonaktif. Jika kamu mengaktifkannya, transaksi, transaksi rutin, kategori, anggaran bulanan dan per kategori serta penanda penghapusan tersimpan di akunmu pada layanan Google di Jakarta. Admin yang berwenang dapat membaca data ini untuk mengelola layanan, menangani permintaan atau mengatasi gangguan.</dd></div>
+            <div><dt>Google Drive</dt><dd>Catbit hanya meminta akses saat kamu menghubungkan Drive. Akses terbatas pada ruang cadangan Catbit di akun pilihanmu. Google Drive melindungi berkas tersebut. Catbit tidak menambahkan enkripsi ujung ke ujung. Pemulihan perlu akun yang sama dan mengganti isi buku setelah salinan pengaman diunggah dan diperiksa.</dd></div>
           </dl>
-          <h3>Akses, penggunaan, dan penghapusan data Google</h3>
-          <p>Izin <code>drive.appdata</code> hanya mencakup ruang data Catbit. Catbit tidak meminta akses ke seluruh Drive atau kotak masuk Gmail. Untuk menghentikan akses ke depan, buka <a href="https://myaccount.google.com/connections">koneksi pihak ketiga di Akun Google</a> dan cabut akses Catbit. Pencabutan akses tidak menghapus file yang sudah dibuat. Gunakan menu Cadangan di Catbit untuk menghapus cadangan Drive secara permanen sebelum mencabut akses. Untuk data akun dan sinkronisasi, ikuti <a href="../hapus-akun/">panduan hapus akun Catbit</a>.</p>
-          <p lang="en"><strong>Catbit Privacy Policy — Google API user data.</strong> Firebase Authentication processes your Google account ID, email address and basic profile to sign you in. Optional Firestore sync stores records under your account. With your permission, Catbit uses <code>drive.appdata</code> to create, read, restore and delete backups in your private application data folder with Google Drive protection. Catbit does not add end-to-end encryption. Revoking access in your Google Account stops future access but does not delete existing backups. Delete backups in Catbit before revoking access and use the account deletion instructions for Catbit account data. Catbit does not sell Google user data or use it for advertising or AI training.</p>
-          <p>Data dari layanan Google digunakan untuk login, sinkronisasi, dan pencadangan yang kamu pilih. Akses Drive hanya diminta ketika kamu menghubungkannya. Data Google tidak dijual, digunakan untuk iklan, atau dipakai melatih model AI. Penggunaan dan pemindahan data dari API Google mengikuti <a href="https://developers.google.com/terms/api-services-user-data-policy">Kebijakan Data Pengguna Layanan API Google</a>, termasuk ketentuan Limited Use. File cadangan Google Drive dikelola di akun Drive-mu.</p>
+          <p>Catbit dapat membuat, membaca, memulihkan dan menghapus cadangan di ruang tersebut. Catbit tidak meminta akses ke seluruh Drive atau Gmail. Untuk menghapus cadangan secara permanen, buka menu <strong>Cadangan</strong> sebelum <a href="https://myaccount.google.com/connections">mencabut akses di akun Google</a>. Mencabut akses saja tidak menghapus berkas lama.</p>
+          <p>Catbit memakai data Google hanya untuk login, sinkronisasi dan cadangan yang kamu pilih. Kami tidak menjual data Google atau memakainya untuk iklan maupun pelatihan AI. Penggunaan dan pemindahannya mengikuti <a href="https://developers.google.com/terms/api-services-user-data-policy">kebijakan Google</a>, termasuk ketentuan penggunaan terbatas (<i>Limited Use</i>).</p>
+          <details>
+            <summary>Detail layanan Google dan izin akses</summary>
+            <p>Firebase Authentication menangani login. Google Cloud Firestore menyimpan data sinkronisasi di Jakarta (<span data-detail="firestoreLocation">asia-southeast2</span>). Lokasi ini hanya berlaku untuk data sinkronisasi. Izin <code>drive.appdata</code> terbatas pada folder data aplikasi di Google Drive.</p>
+            <p lang="en"><strong>Google API user data.</strong> Firebase Authentication processes your account ID, email and basic profile for sign-in. Optional Firestore sync stores records under your account. With permission, Catbit creates, reads, restores and deletes backups in its private Drive folder. Drive protects backups without additional end-to-end encryption by Catbit. Delete backups before revoking access. Revocation does not delete existing files. Catbit does not sell Google user data or use it for advertising or AI training.</p>
+          </details>
         </section>
 
         <section id="dasar">
-          <h2>Tujuan dan dasar pemrosesan</h2>
-          <p>Kami menggunakan informasi akun untuk menyediakan layanan yang kamu minta. Sinkronisasi dan akses Drive mengikuti pilihanmu. Data keuangan pribadi termasuk data pribadi yang bersifat spesifik. Jangan memasukkan data orang lain tanpa hak. Bila kamu tidak mengaktifkan fitur daring, kamu tetap bisa mencatat secara manual.</p>
-          <p>Kami memproses permintaan hak pengguna untuk memenuhi kewajiban hukum. Akses administratif dibatasi untuk dukungan, keamanan, dan pemenuhan kewajiban tersebut. Layanan autentikasi, Drive, konfigurasi aplikasi, hosting, dan email dapat melibatkan pemrosesan di luar Indonesia. Lokasi database Firestore hanya berlaku untuk database itu. Hubungi kami untuk informasi perlindungan transfer data.</p>
+          <h2>Mengapa data diproses?</h2>
+          <p>Kami memakai data akun untuk menyediakan layanan yang kamu minta. Kamu memilih sendiri apakah ingin menyinkronkan catatan, menghubungkan Drive atau memberi izin AI Cloud. Data keuangan pribadi tergolong data pribadi yang bersifat spesifik. Jangan masukkan data orang lain tanpa hak.</p>
+          <p>Kami membatasi akses admin untuk dukungan, keamanan dan kewajiban hukum, termasuk menanggapi permintaan hak pengguna. Login, Drive, pengaturan aplikasi, AI Cloud, situs dan email dapat melibatkan pemrosesan di luar Indonesia. <a href="#kontak">Hubungi kami</a> untuk informasi tentang perlindungan saat data dipindahkan.</p>
         </section>
 
         <section id="ai">
-          <h2>Pemrosesan AI</h2>
-          <p><strong>AI Lokal.</strong> Tab Chat memerlukan login Google. IndoBERT Lite INT8 v2 (11,58 MB) sudah termasuk dalam APK. Teks transaksi dan kategori diproses di perangkat. Kata kunci dan deskripsi transaksi yang dipakai untuk mengingat koreksi kategori tersimpan dalam preferensi terenkripsi buku dan ikut dalam cadangan lengkap. Saat memeriksa versi atau mengunduh pembaruan opsional, GitHub dapat menerima alamat IP dan informasi koneksi. Permintaan pembaruan tidak mengirim isi transaksi. Periksa hasilnya sebelum menyimpan. Transaksi yang disimpan mengikuti pilihan sinkronisasi dan cadanganmu.</p>
-          <p><strong>Chat dan foto struk.</strong> Jika kamu mengizinkan AI Cloud, Catbit meneruskan pesan, konteks klarifikasi dan kategori terkait melalui Cloudflare Worker ke layanan AI pihak ketiga untuk membuat usulan transaksi. Saat kamu memindai struk, Catbit mengirim foto pilihanmu dan instruksi pembacaan melalui jalur yang sama. Pemindaian memakai AI Cloud meskipun kamu memilih AI Lokal untuk chat. Tutupi data orang lain dan informasi yang tidak diperlukan.</p>
-          <p><strong>Siapa yang memproses data?</strong> Permintaan dapat melalui perantara sebelum sampai ke penyedia model. Data dapat diproses di luar Indonesia. Masing-masing penyedia dapat memiliki aturan penyimpanan dan penggunaan data yang berbeda. Periksa nama penyedia dan model di bawah ini atau di dialog izin AI Cloud sebelum mengirim data.</p>
-          <p data-ai-status role="status">Status AI Cloud belum tersedia. Aktifkan JavaScript dan periksa koneksi untuk melihat penyedia dan model.</p>
-          <p><strong>Jalur pemrosesan.</strong> Worker memeriksa sesi Firebase dan kuota aplikasi. Token Firebase tidak diteruskan ke penyedia AI. Untuk menampilkan status, halaman ini menghubungi Cloudflare tanpa mengirim cookie, teks chat, foto atau identitas akun. Cloudflare menerima alamat IP dan informasi koneksi.</p>
-          <p><strong>Jawaban dan catatan penggunaan.</strong> Worker mengembalikan usulan transaksi ke aplikasi untuk kamu periksa. Kode Worker Catbit tidak menulis isi chat, foto, jawaban AI atau isi error penyedia ke log aplikasi. Saat penyedia gagal merespons dengan benar, Worker mengirim pesan umum. Catbit mencatat hari, jumlah permintaan per akun dan jumlah percobaan seluruh layanan untuk membatasi pemakaian. Penghitung berganti hari menurut UTC.</p>
-          <p><strong>Bukti izin AI Cloud.</strong> Jika kamu memilih Izinkan, Catbit meminta server mencatat versi kebijakan, waktu persetujuan dan kedaluwarsa pada ruang penyimpanan khusus akunmu. Pengaitan akun memakai identitas Firebase yang telah diverifikasi. Bukti disimpan di Cloudflare Durable Objects dan dapat diproses di luar Indonesia. Catatan bukti tidak memuat email, token login, isi chat, foto struk, kategori, nominal, atau transaksi. Data yang dikirim untuk menghasilkan usulan diproses secara terpisah seperti dijelaskan di atas.</p>
-          <p><strong>Mencabut izin.</strong> Pilih Cabut izin AI Cloud di Chat. Jika offline, aplikasi memblokir pengiriman dari perangkat ini dan menandai pencabutan yang tertunda. Buka kembali Chat dengan akun yang sama saat online sampai server mengonfirmasi pencabutan. Setelah itu izin akun berakhir di server. Pengiriman yang sudah diteruskan sebelumnya tidak dapat ditarik kembali. Jika perangkat hilang atau status tetap tertunda, gunakan <a href="#kontak">kontak privasi</a>.</p>
-          <p><strong>Izin terpisah.</strong> Aplikasi menunjukkan penyedia dan model sebelum kamu menyetujui pengiriman. Perubahan rute, model, atau revisi pemberitahuan meminta izin baru. Kamu dapat menolak atau mencabut izin di Chat untuk menghentikan pengiriman berikutnya. Catatan manual dan AI Lokal tetap dapat digunakan. Periksa hasil sebelum menyimpan.</p>
+          <h2>Bagaimana AI memakai datamu?</h2>
+          <p><strong>AI Lokal</strong> membaca pesan dan kategori di perangkatmu. Untuk membuka Chat, kamu perlu login Google. Kata kunci dan deskripsi yang membantu mengingat koreksi kategori tersimpan terenkripsi di perangkat dan ikut dalam cadangan lengkap.</p>
+          <p><strong>AI Cloud bersifat opsional.</strong> Setelah kamu memberi izin dan memakai chat AI Cloud, Catbit mengirim pesan, konteks percakapan yang diperlukan dan kategori terkait ke layanan AI pihak ketiga untuk membuat usulan transaksi. Periksa hasilnya sebelum menyimpan. Catatan yang kamu simpan mengikuti pilihan sinkronisasi dan cadanganmu.</p>
+          <p><strong>Pemindaian struk selalu memakai AI Cloud</strong>, termasuk saat chat memakai AI Lokal. Catbit mengirim foto pilihanmu beserta instruksi pembacaan. Tutupi data orang lain dan informasi yang tidak perlu sebelum mengirim.</p>
+          <p>Permintaan dapat melalui perantara dan diproses di luar Indonesia. Aturan penyimpanan dan penggunaan data tiap penyedia bisa berbeda. Aplikasi menampilkan penyedia dan model sebelum kamu memberi izin.</p>
+          <p class="notice" data-cloud-state role="status">Periksa ketersediaan AI Cloud di aplikasi sebelum mengirim data.</p>
+          <details>
+            <summary>Detail penyedia layanan AI</summary>
+            <p data-ai-status>Nama penyedia belum tersedia. Periksa dialog izin di aplikasi.</p>
+            <p data-ai-profile>Periksa koneksi atau aktifkan JavaScript untuk melihat detail terbaru.</p>
+            <p>Cloudflare Worker memeriksa sesi dan kuota lalu meneruskan permintaan. Bukti login Google tidak diteruskan ke penyedia AI. Cloudflare Durable Objects menyimpan bukti izin secara terpisah dari isi permintaan.</p>
+            <p>AI Lokal memakai IndoBERT Lite INT8 v2 yang sudah ada di aplikasi. Saat memeriksa atau mengunduh pembaruan opsional, GitHub bisa menerima alamat IP dan informasi koneksi. Isi transaksi tidak ikut dikirim saat pembaruan.</p>
+          </details>
+          <h3>Memberi dan mencabut izin</h3>
+          <p>Catbit meminta izin baru jika jalur pengiriman, model, atau pemberitahuan berubah. Kamu bisa menolak dan tetap mencatat manual atau memakai AI Lokal.</p>
+          <p>Untuk berhenti, pilih <strong>Cabut izin AI Cloud</strong> di Chat. Jika sedang offline, perangkat langsung menghentikan pengiriman baru. Buka lagi Chat dengan akun yang sama saat online sampai server mengonfirmasi pencabutan. Data yang sudah dikirim tidak bisa ditarik kembali. Jika HP hilang atau pencabutan tertunda, <a href="#kontak">hubungi kami</a>.</p>
         </section>
 
         <section id="retensi">
-          <h2>Retensi dan keamanan</h2>
+          <h2>Berapa lama data disimpan?</h2>
           <ul class="reading-list">
-            <li><strong>Perangkat dan Drive.</strong> Kamu mengelola catatan lokal, ekspor, dan berkas cadangan yang kamu simpan sendiri. Setelah unggahan rutin berhasil, aplikasi berupaya menyisakan lima cadangan biasa terbaru dan menghapus versi rutin yang lebih lama. Cadangan pengaman sebelum pemulihan tidak ikut rotasi. Kelola salinan tersebut di Catbit.</li>
-            <li><strong>Akun Google dan Firebase.</strong> Kami menyimpan akun Catbit agar kamu bisa masuk kembali. Google menyimpan log alamat IP autentikasi selama beberapa minggu. Menurut <a href="https://firebase.google.com/support/privacy">Firebase</a>, penghapusan informasi autentikasi lainnya dari sistem aktif dan cadangan dapat memerlukan hingga 180 hari sejak proses penghapusan dimulai. Menghapus akun Catbit tidak menghapus akun Google kamu.</li>
-            <li><strong>Sinkronisasi Firestore.</strong> Data sinkronisasi disimpan sampai dihapus atau tidak diperlukan lagi. Cadangan terjadwal dan pemulihan ke waktu tertentu di Firestore saat ini nonaktif. Jika kamu ingin memiliki salinan yang bisa dipulihkan, buat cadangan di Drive dengan akun Google yang sama. Mematikan sinkronisasi tidak menghapus salinan Firestore. Gunakan <strong>Hapus Data Cloud</strong> untuk menghapus salinan sinkronisasi atau ajukan <a href="../hapus-akun/index.html">penghapusan akun</a>.</li>
-            <li><strong>AI Lokal.</strong> Model tersimpan di perangkat. Catatan yang disimpan mengikuti pengaturan sinkronisasi dan cadangan yang kamu pilih.</li>
-            <li><strong>Bukti persetujuan.</strong> Izin berlaku paling lama 12 bulan. Saat server menerima pencabutan, memproses kedaluwarsa atau mengganti izin, bukti lama dihapus dari penyimpanan aktif tanpa menyimpan riwayat terkait akun. Kode konfirmasi berlaku lima menit. Penghapusan bukti tidak otomatis menghapus data yang sudah dikirim ke layanan lain. Hubungi pengelola untuk permintaan hak.</li>
-            <li><strong>AI Cloud.</strong> <span data-ai-profile>Informasi rute belum tersedia. Periksa kembali sebelum memberikan izin.</span></li>
-            <li><strong>Pengaturan saat aplikasi dibuka.</strong> Saat kamu membuka aplikasi, Firebase Remote Config dapat menggunakan ID instalasi untuk mengambil pengaturan, termasuk perlindungan tangkapan layar. Ini dapat terjadi sebelum kamu login. Pengaturan jarak jauh tidak dapat mematikan perlindungan yang kamu aktifkan di perangkat. ID instalasi terpisah dari akun. <a href="https://firebase.google.com/support/privacy">Firebase</a> menyimpannya sampai pengelola meminta penghapusan ID tersebut melalui layanan Firebase. Sesudah permintaan itu, pembersihan dari sistem aktif dan cadangan dapat memerlukan hingga 180 hari.</li>
-            <li><strong>Diagnostik aplikasi.</strong> <span data-detail="diagnostics">Pengumpulan data oleh Firebase Analytics dan Crashlytics nonaktif secara bawaan. Remote Config tidak dapat mengaktifkannya</span>.</li>
-            <li><strong>Halaman bantuan.</strong> Saat kamu membuka halaman bantuan, peramban menghubungi GitHub Pages dan menyertakan alamat IP untuk koneksi. Email yang kamu kirim dipakai untuk menangani pertanyaan atau permintaan. Kami menyimpan korespondensi selama <span data-detail="supportRetention">90 hari setelah selesai, kecuali ada sengketa atau kewajiban hukum</span>. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">Informasi GitHub Pages</a>.</li>
+            <li><strong>Catatan dan cadangan.</strong> Kamu mengatur sendiri berkas di perangkat. Setelah pencadangan rutin ke Drive berhasil, Catbit berupaya menyisakan lima cadangan rutin terbaru. Salinan pengaman sebelum pemulihan disimpan terpisah. Kamu bisa menghapusnya di menu Cadangan.</li>
+            <li><strong>Akun.</strong> Kami menyimpan akun Catbit agar kamu bisa login. Menghapus akun Catbit tidak menghapus akun Google. Google menyimpan catatan alamat IP login selama beberapa minggu. Penghapusan data login lainnya dari sistem aktif dan cadangan dapat memerlukan hingga 180 hari.</li>
+            <li><strong>Sinkronisasi.</strong> Data tersimpan sampai dihapus atau tidak lagi diperlukan. Mematikan sinkronisasi tidak menghapus salinan yang sudah ada. Gunakan <strong>Hapus Data Cloud</strong> atau <a href="../hapus-akun/">ajukan penghapusan akun</a>. Cadangan terjadwal untuk basis data sinkronisasi dan pemulihan ke waktu tertentu saat ini nonaktif. Buat cadangan terpisah untuk pemulihan.</li>
+            <li><strong>AI Cloud.</strong> Server perantara Catbit tidak mencatat isi chat, foto, jawaban AI atau pesan kesalahan penyedia ke log aplikasi. Jika terjadi gangguan, kamu menerima pesan umum. Kami menghitung penggunaan per akun dan percobaan layanan setiap hari untuk membatasi pemakaian. Hari berganti menurut waktu UTC.</li>
+            <li><strong>Bukti izin AI.</strong> Izin berlaku maksimal 12 bulan. Server mengaitkan versi kebijakan, waktu izin dan kedaluwarsa dengan akun terverifikasi, tanpa isi chat, foto, transaksi, email atau token login. Kode konfirmasi berlaku lima menit. Saat server menerima pencabutan, mengganti izin atau memproses kedaluwarsa, bukti lama dihapus dari penyimpanan aktif tanpa riwayat izin per akun. Ini tidak menghapus data yang sudah dikirim ke pihak lain.</li>
+            <li><strong>Pengaturan aplikasi.</strong> Sebelum login, layanan pengaturan dapat memakai ID instalasi yang terpisah dari akun. ID tersimpan sampai pengelola meminta penghapusan. Pembersihan sistem dan cadangan bisa memerlukan hingga 180 hari. Secara bawaan, Catbit tidak mengumpulkan statistik penggunaan atau laporan kerusakan aplikasi.</li>
+            <li><strong>Situs dan email.</strong> Penyedia situs menerima alamat IP untuk menampilkan halaman. Saat memeriksa status AI, situs mengirim informasi koneksi, tanpa cookie, identitas akun, chat atau foto. Kami memakai email untuk menjawab permintaanmu. Kami menyimpan email selama <span data-detail="supportRetention">90 hari setelah permintaan selesai, kecuali ada sengketa atau kewajiban hukum</span>.</li>
           </ul>
-          <p>Aplikasi menggunakan HTTPS untuk koneksi layanan. Firestore membatasi akses data ke akun terkait dan admin proyek yang berwenang. Cadangan Drive dan sinkronisasi dikelola terpisah. Data sinkronisasi dapat dibaca layanan dan admin yang berwenang. Layanan pihak ketiga dapat menyimpan catatan teknis sesuai kebijakannya.</p>
+          <p>Koneksi ke layanan dienkripsi. Data sinkronisasi dapat dibaca oleh layanan terkait dan admin yang berwenang. Pihak ketiga dapat menyimpan catatan teknis sesuai kebijakannya.</p>
+          <details>
+            <summary>Detail keamanan dan layanan pendukung</summary>
+            <p>Catbit menggunakan SQLCipher untuk basis data perangkat dan HTTPS untuk koneksi. Firebase Remote Config mengambil pengaturan aplikasi, tetapi tidak dapat mematikan perlindungan tangkapan layar yang kamu aktifkan.</p>
+            <p><span data-detail="diagnostics">Analitik dan laporan gangguan nonaktif secara bawaan</span>. Baca <a href="https://firebase.google.com/support/privacy">penjelasan privasi Firebase</a>.</p>
+            <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> menampilkan situs ini. Cloudflare menerima alamat IP dan informasi koneksi saat halaman memeriksa status AI.</p>
+          </details>
         </section>
 
         <section id="pilihan">
           <h2>Pilihan dan hak kamu</h2>
-          <p>Kamu dapat mengakses atau mengekspor catatan, membuat cadangan di perangkat, memperbaiki transaksi, mematikan sinkronisasi Firestore, atau menghapus backup Drive. Kamu dapat menarik persetujuan, meminta informasi, salinan, koreksi, pembatasan, pemindahan, penghentian pemrosesan, atau penghapusan sesuai hukum. Hubungi pengelola untuk mengajukan permintaan atau keluhan. Kami akan memeriksa identitas secara proporsional dan memberi tahu hasilnya. Kamu juga dapat menempuh pengaduan dan upaya hukum yang tersedia.</p>
-          <p>Perubahan kebijakan akan dipublikasikan di halaman ini bersama tanggal berlaku yang diperbarui.</p>
+          <p>Kamu bisa melihat, memperbaiki, mengekspor atau mencadangkan catatan, mematikan sinkronisasi, menghapus cadangan Drive dan menarik persetujuan.</p>
+          <p>Untuk meminta informasi, salinan, koreksi, pemindahan, pembatasan, penghentian pemrosesan atau penghapusan data, hubungi kami. Kami akan memeriksa identitasmu sesuai kebutuhan dan memberi tahu hasilnya. Kamu juga bisa menyampaikan keluhan atau menempuh upaya hukum yang tersedia.</p>
+          <p>Jika kebijakan berubah, kami akan memperbarui halaman ini dan tanggal berlakunya.</p>
         </section>
 
         <section id="kontak">

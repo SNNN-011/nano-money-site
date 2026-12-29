@@ -27,7 +27,8 @@ for (const notice of document.querySelectorAll("[data-missing-email]")) notice.h
 for (const notice of document.querySelectorAll("[data-draft]")) notice.hidden = ready;
 
 // One read-only request. Never send account cookies, a referrer or form data.
-function displayPolicy(summary, detail) {
+function displayPolicy(summary, detail, status = summary) {
+  for (const el of document.querySelectorAll('[data-cloud-state]')) el.textContent = status;
   for (const el of document.querySelectorAll('[data-ai-status]')) el.textContent = summary;
   for (const el of document.querySelectorAll('[data-ai-profile]')) el.textContent = detail;
 }
@@ -59,6 +60,14 @@ async function refreshPolicy() {
     const status = enabled ? 'AI Cloud aktif.' : privateTest ?
       'AI Cloud belum dibuka untuk umum. Uji pribadi terbatas pada satu akun dengan data buatan.' :
       'AI Cloud nonaktif. Rute yang disiapkan belum menerima permintaan AI.';
+    if (document.querySelectorAll('[data-cloud-state]').length) {
+      const modelName = model.split('/').pop().split('-')
+        .map(word => word === 'deepseek' ? 'DeepSeek' : word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+      displayPolicy(vikey ? 'Catbit meneruskan permintaan melalui Vikey ke penyedia model.' :
+        'Catbit meneruskan permintaan langsung ke DeepSeek.',
+        'Model yang dipilih adalah ' + modelName + '.', status);
+      return;
+    }
     // The previous live revision contains third-party claims. Keep only the route during rollout.
     const detail = vikey && revision.startsWith('consent2_')
       ? 'Catbit mengirim chat dan foto struk yang kamu pilih ke Vikey untuk diteruskan ke penyedia model.'
